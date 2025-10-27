@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <style>
+    table tr td {
+      border: 2px solid black;
+      width: 200px;
+      height: 200px;
+      border-collapse: collapse;
+      font-size: 8rem;
+      text-align: center;
+    }
+
+
+    table {
+      border-collapse: collapse;
+    }
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Document</title>
+</head>
+<body>
+<table>
+  <table>
+    <tr>
+      <td id="cell-1" onclick="setSymbol('cell-1')"></td>
+      <td id="cell-2" onclick="setSymbol('cell-2')"></td>
+      <td id="cell-3" onclick="setSymbol('cell-3')"></td>
+    </tr>
+    <tr>
+      <td id="cell-4" onclick="setSymbol('cell-4')"></td>
+      <td id="cell-5" onclick="setSymbol('cell-5')"></td>
+      <td id="cell-6" onclick="setSymbol('cell-6')"></td>
+    </tr>
+    <tr>
+      <td id="cell-7" onclick="setSymbol('cell-7')"></td>
+      <td id="cell-8" onclick="setSymbol('cell-8')"></td>
+      <td id="cell-9" onclick="setSymbol('cell-9')"></td>
+    </tr>
+  </table>
+</table>
+
+<script>
+  let onTurn = "❌";
+
+  function setSymbol(id) {
+    let element = document.getElementById(id);
+    if (element.innerHTML === "") {
+      if (onTurn === "❌") {
+        element.innerHTML = "❌";
+        onTurn = "⭕";
+      } else {
+        element.innerHTML = "⭕";
+        onTurn = "❌";
+      }
+      checkWin();
+    }
+
+  }
+
+
+
+  let pole2 = new Array(9);
+  for (let i = 0; i < 9; i++) {
+    pole2[i] = document.getElementById("cell-" + (i + 1));
+  }
+
+  let pole = [
+    [0,1,2],
+    [3,4,5],
+    [6,7,8],
+    [0,4,8],
+    [2,4,6],
+    [0,3,6],
+    [1,4,7],
+    [2,5,8]
+  ];
+
+  function checkWin() {
+    for (let i = 0; i < pole.length; i++) {
+      let vyhraX = true;
+      let vyhraO = true;
+
+      for (let j = 0; j < pole[i].length; j++) {
+        if (pole2[pole[i][j]].innerHTML !== "❌") vyhraX = false;
+        if (pole2[pole[i][j]].innerHTML !== "⭕") vyhraO = false;
+      }
+
+      if (vyhraX) {
+        alert("Vyhrál ❌");
+        return;
+      }
+      if (vyhraO) {
+        alert("Vyhrál ⭕");
+        return;
+      }
+    }
+  }
+
+
+
+</script>
+</body>
+</html>
